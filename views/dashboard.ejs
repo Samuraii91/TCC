@@ -1,0 +1,117 @@
+<%- include('cabecalho.ejs') %>
+
+  <h2>Dashboard</h2>
+  <p class="dashboard-boasvindas">
+    <% if (usuarioNome) { %>
+      Bem-vindo(a) de volta, <strong><%= usuarioNome %></strong>! Aqui está um resumo do seu negócio.
+    <% } else { %>
+      Aqui está um resumo geral do seu negócio.
+    <% } %>
+  </p>
+
+  <div class="stats-grid">
+    <a href="/produto/lst" class="stat-card produtos">
+      <div class="stat-icone">📦</div>
+      <div>
+        <div class="stat-numero"><%= totalProdutos %></div>
+        <div class="stat-label">Produtos cadastrados</div>
+      </div>
+    </a>
+
+    <a href="/categoria/lst" class="stat-card categorias">
+      <div class="stat-icone">🗂️</div>
+      <div>
+        <div class="stat-numero"><%= totalCategorias %></div>
+        <div class="stat-label">Categorias</div>
+      </div>
+    </a>
+
+    <a href="/servico/lst" class="stat-card servicos">
+      <div class="stat-icone">🛠️</div>
+      <div>
+        <div class="stat-numero"><%= totalServicos %></div>
+        <div class="stat-label">Serviços</div>
+      </div>
+    </a>
+
+    <a href="/entrega/lst" class="stat-card entregas">
+      <div class="stat-icone">🚚</div>
+      <div>
+        <div class="stat-numero"><%= totalEntregas %></div>
+        <div class="stat-label">Entregas no total</div>
+      </div>
+    </a>
+
+    <a href="/entrega/lst" class="stat-card pendentes">
+      <div class="stat-icone">⏳</div>
+      <div>
+        <div class="stat-numero"><%= entregasPendentes %></div>
+        <div class="stat-label">Entregas pendentes</div>
+      </div>
+    </a>
+
+    <a href="/produto/lst" class="stat-card alerta">
+      <div class="stat-icone">⚠️</div>
+      <div>
+        <div class="stat-numero"><%= produtosBaixoEstoque %></div>
+        <div class="stat-label">Produtos com estoque baixo</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="dashboard-secoes">
+    <div class="painel-card">
+      <h3>Últimas entregas</h3>
+
+      <% if (ultimasEntregas.length===0) { %>
+        <p class="estado-vazio">Nenhuma entrega cadastrada ainda.</p>
+        <% } else { %>
+          <table class="tabela-mini">
+            <thead>
+              <tr>
+                <th>Produto</th>
+                <th>Cliente</th>
+                <th>Status</th>
+                <th>Data</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% ultimasEntregas.forEach(entrega=> { %>
+                <tr>
+                  <td>
+                    <%= entrega.produto ? entrega.produto.nome : '-' %>
+                  </td>
+                  <td>
+                    <%= entrega.cliente %>
+                  </td>
+                  <td>
+                    <% if (entrega.status==='Pendente' ) { %>
+                      <span class="badge badge-pendente">Pendente</span>
+                      <% } else if (entrega.status==='Em rota' ) { %>
+                        <span class="badge badge-em-rota">Em rota</span>
+                        <% } else { %>
+                          <span class="badge badge-entregue">Entregue</span>
+                          <% } %>
+                  </td>
+                  <td>
+                    <%= entrega.data ? new Date(entrega.data).toLocaleDateString('pt-BR') : '-' %>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+          <% } %>
+    </div>
+
+    <div class="painel-card">
+      <h3>Ações rápidas</h3>
+      <div class="acoes-rapidas">
+        <a href="/produto/add" class="acao-rapida">📦 Novo produto</a>
+        <a href="/categoria/add" class="acao-rapida">🗂️ Nova categoria</a>
+        <a href="/servico/add" class="acao-rapida">🛠️ Novo serviço</a>
+        <a href="/entrega/add" class="acao-rapida">🚚 Nova entrega</a>
+      </div>
+    </div>
+  </div>
+
+  <%- include('rodape.ejs') %>

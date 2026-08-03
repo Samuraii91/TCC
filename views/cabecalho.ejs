@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Novo Belém</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-checkbox">
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="/img/logo.png" alt="Logo" class="sidebar-logo">
+                <div class="sidebar-titulo">
+                    <strong>Novo Belém</strong>
+                    <span>Painel Administrativo</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/dashboard" data-nav="/dashboard"><span class="icone">📊</span> Dashboard</a>
+                <a href="/produto/lst" data-nav="/produto"><span class="icone">📦</span> Produtos</a>
+                <a href="/categoria/lst" data-nav="/categoria"><span class="icone">🗂️</span> Categorias</a>
+                <a href="/servico/lst" data-nav="/servico"><span class="icone">🛠️</span> Serviços</a>
+                <a href="/entrega/lst" data-nav="/entrega"><span class="icone">🚚</span> Entregas</a>
+                <a href="/register" data-nav="/register"><span class="icone">👤</span> Novo Usuário</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/site" target="_blank" class="sidebar-link-secundario"><span class="icone">🌐</span> Ver
+                    site</a>
+                <a href="/logout" class="sidebar-link-sair"><span class="icone">🚪</span> Sair</a>
+            </div>
+        </aside>
+
+        <label for="sidebar-toggle" class="sidebar-overlay"></label>
+
+        <div class="admin-content">
+            <header class="admin-topbar">
+                <label for="sidebar-toggle" class="menu-mobile-btn">☰</label>
+                <span class="admin-topbar-title">Painel Administrativo</span>
+            </header>
+
+            <main class="conteudo">
